@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+export default function LoginForm(){
+ const [email,setEmail]=useState("owner@worksphere.test"),[password,setPassword]=useState("Owner123!"),[role,setRole]=useState("OWNER"),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+ async function submit(e:React.FormEvent){e.preventDefault();setError("");setBusy(true);try{const r=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password,role})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Sign in failed");location.assign(d.redirect);}catch(x){setError(x instanceof Error?x.message:"Unexpected error");}finally{setBusy(false);}}
+ return <form onSubmit={submit}><label className="field"><span>Email</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label className="field"><span>Password</span><input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><label className="field"><span>Role</span><select value={role} onChange={e=>setRole(e.target.value)}><option value="PLATFORM_ADMIN">Platform Administrator</option><option value="OWNER">Organization Owner</option><option value="PROJECT_MANAGER">Project Manager</option><option value="MEMBER">Member</option></select></label>{error&&<p className="error" role="alert">{error}</p>}<button className="button" disabled={busy}>{busy?"Signing in…":"Sign in"}</button></form>;
+}

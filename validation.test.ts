@@ -1,0 +1,2 @@
+import {projectSchema,loginSchema} from "./validation";
+describe("input validation",()=>{test("valid project passes",()=>expect(projectSchema.safeParse({name:"Customer Portal",organization:"Acme"}).success).toBe(true));test("short project name fails",()=>expect(projectSchema.safeParse({name:"x",organization:"Acme"}).success).toBe(false));test("malformed email fails",()=>expect(loginSchema.safeParse({email:"bad",password:"12345678",role:"OWNER"}).success).toBe(false));});
